@@ -6,12 +6,17 @@ Required:
 Optional:
     - resource_group_name
     - tags
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name                = string
     resource_group_name = optional(string)
     tags                = optional(map(string))
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
